@@ -6,6 +6,7 @@
 }
 
 body {
+    min-height: 100vh;
     padding: 1rem;
     color: black;
 }
@@ -42,7 +43,7 @@ ui-options {
     transform: translateX(100%);
     opacity: 0;
     overflow: scroll;
-    #properties-list {
+    #properties-list, #attributes-list {
         display: flex;
         flex-direction: column;
         gap: 1rem;
@@ -53,7 +54,7 @@ ui-options {
             flex-direction: column;
             gap: 0.25rem;
         }
-        .property-group {
+        .property-group, .attribute-group {
             border: 1px solid black;
             span {
                 width: 100%;
@@ -62,16 +63,16 @@ ui-options {
                 padding: 0.5rem;
             } 
         }
-        .property-fields-list {
-            padding: 0.5rem;
-            .property-field {
-                padding: 0;
-                display: flex;
-                justify-content: space-between;
-                label, input, select {
-                    width: 100%;
-                }
+        .attribute-field, .property-field {
+            padding: 0;
+            display: flex;
+            justify-content: space-between;
+            label, input, select {
+                width: 100%;
             }
+        }
+        .property-fields-list, .attribute-fields-list {
+            padding: 0.5rem;
         }
     }
     input[type="search"] {

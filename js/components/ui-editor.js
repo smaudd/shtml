@@ -8,32 +8,26 @@ export default class UIEditor extends HTMLElement {
     super();
   }
   connectedCallback() {
-    // this.elements = this.querySelectorAll("*");
     this.elements =
       JSON.parse(localStorage.getItem(UIEditor.EDITOR_SAVE)) ||
       this.querySelectorAll("*");
     this.render();
     this.autosave();
   }
-  render() {
+  async render() {
     this.innerHTML = "";
-    this.elements.forEach((element) => {
+    for (const element of this.elements) {
       const uiElement = document.createElement("ui-element");
-      uiElement.dataset.tagName = element.tagName;
+      uiElement.originalElement = element;
+      uiElement.dataset.tagName = element.tagName.toLowerCase();
       uiElement.dataset.html = element.innerHTML;
       uiElement.dataset.elementId = element.id;
-      uiElement.properties = element.properties || {};
-      uiElement.attrs = element.attributes || {};
-      const elementAttributes = attributes[element.tagName.toLowerCase()];
-      if (elementAttributes) {
-        for (const attribute of Object.keys(elementAttributes)) {
-          uiElement.dataset[attribute] = element[attribute];
-        }
-      }
+      uiElement.cssElementProperties = element.cssElementProperties;
+      uiElement.elementAttributes = element.elementAttributes;
       uiElement.id = this.randomString();
       this.uiElementInstances.push(uiElement);
       this.appendChild(uiElement);
-    });
+    }
   }
   randomString() {
     const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -49,9 +43,9 @@ export default class UIEditor extends HTMLElement {
     return result;
   }
   autosave() {
-    setInterval(() => {
+    window.autosaveInterval = setInterval(() => {
       const json = this.uiElementInstances.map((el) => el.export());
       localStorage.setItem(UIEditor.EDITOR_SAVE, JSON.stringify(json));
-    }, 5000);
+    }, 300);
   }
 }

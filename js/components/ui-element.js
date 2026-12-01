@@ -16,34 +16,45 @@ export default class UIElement extends HTMLElement {
   }
   render() {
     this.styleTag = document.createElement("style");
-    this.elementTagName = this.dataset.tagName.toLowerCase();
+    this.elementTagName = this.dataset.tagName;
     this.element = document.createElement(this.elementTagName);
-    this.elementAttributes = {
-      ...attributes[this.elementTagName],
-      ...attributes.all,
-    };
+    // initialize empty attributes
+    if (!this.elementAttributes) {
+      this.elementAttributes = {
+        ...attributes[this.elementTagName],
+        ...attributes.all,
+      };
+    }
+    if (!this.cssElementProperties) {
+      this.cssElementProperties = {};
+    }
     for (const key of Object.keys(this.elementAttributes)) {
-      this.element[key] = this.dataset[key];
+      this.element[key] =
+        this.elementAttributes[key] ||
+        this.dataset[key] ||
+        this[key] ||
+        this.originalElement[key];
+      if (!this.elementAttributes[key]) {
+        this.elementAttributes[key] = this.element[key];
+      }
     }
     this.element.innerHTML = this.dataset.html;
     this.element.id = this.dataset.elementId;
-    // if (!attributes[this.elementTagName]) {
-      this.element.contentEditable = true;
-    // }
+    this.element.contentEditable = true;
     this.appendChild(this.element);
     this.appendChild(this.styleTag);
     this.updateStyleTag();
   }
   updateStyleTag() {
     this.styleTag.innerHTML = `
-    #${this.id}{${this.elementTagName}{${Object.entries(this.properties)
+    #${this.id}{${this.elementTagName}{${Object.entries(this.cssElementProperties)
       .map(([key, value]) => `${key}:${value};`)
       .join("")}}}
     `;
   }
   handlePropertyChange(event) {
     const { detail } = event;
-    this.properties[detail.property] = detail.value;
+    this.cssElementProperties[detail.property] = detail.value;
     this.updateStyleTag();
   }
   handleFocus() {
@@ -55,9 +66,9 @@ export default class UIElement extends HTMLElement {
     return {
       id: this.element.id,
       tagName: this.elementTagName,
-      properties: this.properties,
-      attributes: this.attrs,
+      cssElementProperties: this.cssElementProperties,
+      elementAttributes: this.elementAttributes,
       innerHTML: this.element.innerHTML,
-    }
+    };
   }
 }

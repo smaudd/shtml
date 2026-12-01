@@ -28,11 +28,11 @@ export default class UIOptions extends HTMLElement {
     if (this.classList.contains("hidden")) {
       this.classList.replace("hidden", "show");
     }
-    if (this.targetUIComponent) {
-      this.targetUIComponent.classList.remove("active");
+    if (this.targetUiComponent) {
+      this.targetUiComponent.classList.remove("active");
     }
-    this.targetUIComponent = target.parentElement;
-    this.targetUIComponent.classList.add("active");
+    this.targetUiComponent = target.parentElement;
+    this.targetUiComponent.classList.add("active");
     this.target = target;
     this.attributes.id = target.id;
     this.renderProperties();
@@ -74,7 +74,7 @@ export default class UIOptions extends HTMLElement {
                     ${filteredProperties
                       .map(([property, options]) => {
                         const computedValue =
-                          this.targetUIComponent.properties[property] ||
+                          this.targetUiComponent.cssElementProperties[property] ||
                           computedStyles[property];
                         let inputField;
                         if (Array.isArray(options)) {
@@ -102,21 +102,21 @@ export default class UIOptions extends HTMLElement {
     );
   }
   renderAttributes() {
-    const attributesKeys = Object.keys({
-      ...attributes.all,
-      ...(attributes[this.target.tagName] || {}),
-    });
+    const attributesKeys = Object.keys(this.targetUiComponent.elementAttributes);
     this.querySelector("#attributes-list").innerHTML = /* html */ `
-    <ul>
+    <div class="attribute-group">
+      <span>Attributes</span>
+      <ul class="attribute-fields-list">
       ${attributesKeys.map(
         (attribute) => /* html */ `
-        <li>
+        <li class="attribute-field">
           <label for="${attribute}">${attribute}</label>
           <input type="text" name="${attribute}" value="${this.target[attribute]}" data-property />
         </li>  
         `,
-      )}
-    </ul>
+      ).join("")}
+      </ul>
+    </div>
     `;
   }
   render() {
@@ -125,7 +125,7 @@ export default class UIOptions extends HTMLElement {
         <div class="tabs">
             <button data-for-tab="styles" class="styles">Styles</button>
             <button data-for-tab="attributes" class="attributes">Attributes</button>
-            <button id="close">Close</button>
+            <button id="close">Cancel</button>
         </div>
         <div class="tab attributes">
             <ul id="attributes-list"></ul>
@@ -144,11 +144,15 @@ export default class UIOptions extends HTMLElement {
   handleClose() {
     this.target = null;
     this.classList.replace("show", "hidden");
-    this.targetUIComponent.classList.remove("active");
+    this.targetUiComponent.classList.remove("active");
+  }
+  // Implement for minimizing options without losing element focus
+  handleMinimize() {
+
   }
   handlePropertyChange(event) {
     const customEvent = new CustomEvent(
-      `ui-options:property-change-${this.targetUIComponent.id}`,
+      `ui-options:property-change-${this.targetUiComponent.id}`,
       {
         detail: {
           property: event.target.name,
