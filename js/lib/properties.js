@@ -1,0 +1,61 @@
+export default {
+  colors: {
+    color: null,
+    "background-color": null,
+    "box-shadow": null,
+    "accent-color": null,
+  },
+  layout: {
+    position: ["static", "fixed", "absolute", "sticky"],
+    display: ["grid", "flex", "none", "inline", "list-item"],
+    'justify-content': [
+      "flex-start",
+      "flex-end",
+      "center",
+      "space-between",
+      "space-evenly",
+      "space-around",
+    ],
+    'align-items': ["flex-start", "flex-end", "center", "stretch"],
+  },
+  size: {
+    width: null,
+    height: null,
+  },
+  image: {
+    'object-fit': ["cover", "contain", "fill", "none"],
+  },
+  inset: {
+    top: null,
+    right: null,
+    bottom: null,
+    left: null,
+    inset: null
+  },
+  borders: {
+    "border-width": null,
+    "border-color": null,
+    "border-style": ["solid", "dashed", "dotted", "double", "groove", "ridge", "inset"],
+    "border-top": null,
+    "border-bottom": null,
+    "border-left": null,
+    "border-right": null,
+    "border-radius": null,
+    "border-top-left-radius": null,
+    "border-bottom-left-radius": null,
+    "border-top-right-radius": null,
+    "border-bottom-right-radius": null,
+  },
+  spacing: {
+    padding: null,
+    "padding-left": null,
+    "padding-right": null,
+    "padding-top": null,
+    "padding-bottom": null,
+    margin: null,
+    "margin-left": null,
+    "margin-right": null,
+    "margin-top": null,
+    "margin-bottom": null,
+  },
+};
